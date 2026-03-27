@@ -1,0 +1,7 @@
+paper_trading: false
+log_level: WARNING
+
+risk:
+  max_drawdown_pct: 0.25
+  kelly_fraction: 0.20
+  min_balance_usdc: 5.0

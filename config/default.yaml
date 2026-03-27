@@ -1,0 +1,30 @@
+data_collection_interval_secs: 30
+strategy_evaluation_interval_secs: 60
+risk_check_interval_secs: 10
+reconciliation_interval_secs: 300
+paper_trading: true
+log_level: INFO
+database_url: "sqlite+aiosqlite:///data/quant_agent.db"
+
+risk:
+  max_drawdown_pct: 0.30
+  kelly_fraction: 0.25
+  max_position_pct: 0.10
+  min_balance_usdc: 5.0
+  max_open_positions: 20
+  max_daily_trades: 50
+  cooldown_after_loss_secs: 300
+
+strategy:
+  enabled_strategies:
+    - near_resolution
+  near_resolution_min_prob: 0.95
+  near_resolution_max_prob: 0.99
+  near_resolution_max_days: 7
+  near_resolution_min_volume: 1000.0
+  arbitrage_min_spread: 0.02
+
+monitoring:
+  alert_on_trade: true
+  alert_on_error: true
+  health_report_interval_hours: 1
